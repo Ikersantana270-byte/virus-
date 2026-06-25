@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Alert</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: black;
+      color: white;
+      text-align: center;
+      margin-top: 20%;
+    }
+    .box {
+      border: 2px solid red;
+      display: inline-block;
+      padding: 20px;
+    }
+    #countdown {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      font-size: 30px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>⚠️ SYSTEM ALERT ⚠️</h1>
+    <p>Your getting a virus</p>
+  </div>
+
+  <div id="countdown">3</div>
+
+  <script>
+    let t = 3;
+    const el = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+      t--;
+      if (t <= 0) {
+        el.textContent = "0";
+        clearInterval(timer);
+      } else {
+        el.textContent = t;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
